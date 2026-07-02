@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Leebs — Fortnite Coaching</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+<script src="https://www.paypal.com/sdk/js?client-id=AZEyFhigJ9MHIgrBWAKugiODR8-gp830OspwrWzITWyS7tv6bKIZF5RvGhvxndmxp9amqQxq6pg4LvPa&currency=USD"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0A0B0F;
+  --surface: #12141A;
+  --surface2: #1A1D26;
+  --border: #252830;
+  --border-bright: #353A48;
+  --text: #F0F1F5;
+  --text-soft: #8B90A0;
+  --text-mid: #5C6070;
+  --accent: #5B6BF8;
+  --accent-dim: #1E2340;
+  --accent-glow: rgba(91,107,248,0.15);
+  --green: #00C6A2;
+  --vbucks: #00BFFF;
+  --vbucks-dim: #001F33;
+  --gold: #F5A623;
+  --red: #E05252;
+}
+
+.light-theme {
+  --bg: #F8F9FC;
+  --surface: #FFFFFF;
+  --surface2: #F0F2F7;
+  --border: #E2E5EE;
+  --border-bright: #CDD1E0;
+  --text: #0D0F1A;
+  --text-soft: #5C6070;
+  --text-mid: #9AA0B5;
+  --accent-dim: #EEF0FE;
+}
+
+html, body { height: 100%; overflow: hidden; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── PAGE SYSTEM ── */
+.page {
+  position: fixed;
+  inset: 64px 0 60px 0;
+  overflow-y: auto;
+  display: none;
+  scroll-behavior: smooth;
+}
+.page.active { display: block; }
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  height: 64px;
+  background: rgba(10,11,15,0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.light-theme nav { background: rgba(248,249,252,0.92); }
+
+.nav-logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  text-decoration: none;
+  cursor: pointer;
+}
+.nav-logo span { color: var(--accent); }
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Cart button */
+.nav-cart-btn {
+  position: relative;
+  background: var(--surface2);
+  border: 1.5px solid var(--border-bright);
+  border-radius: 10px;
+  width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  color: var(--text-soft);
+  font-size: 18px;
+  transition: border-color 0.15s, color 0.15s;
+}
+.nav-cart-btn:hover { border-color: var(--accent); color: var(--text); }
+.cart-badge {
+  position: absolute;
+  top: -5px; right: -5px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 999px;
+  min-width: 18px; height: 18px;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0 4px;
+  display: none;
+}
+.cart-badge.visible { display: flex; }
+
+/* V-Bucks nav button */
+.nav-vbucks-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--vbucks-dim);
+  border: 1.5px solid rgba(0,191,255,0.3);
+  border-radius: 10px;
+  padding: 7px 14px;
+  cursor: pointer;
+  color: var(--vbucks);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  transition: border-color 0.15s, background 0.15s;
+}
+.nav-vbucks-btn:hover { border-color: var(--vbucks); background: rgba(0,191,255,0.1); }
+.vb-nav-icon { font-size: 16px; }
+
+.nav-signin-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  transition: opacity 0.15s;
+}
+.nav-signin-btn:hover { opacity: 0.85; }
+
+.nav-user-btn {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface2);
+  border: 1.5px solid var(--border-bright);
+  border-radius: 10px;
+  padding: 6px 12px;
+  cursor: pointer;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  transition: border-color 0.15s;
+}
+.nav-user-btn:hover { border-color: var(--accent); }
+.nav-avatar {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--green));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; color: #fff;
+}
+
+/* ── BOTTOM NAV ── */
+.bottom-nav {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  height: 60px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  z-index: 200;
+}
+.bottom-nav button {
+  background: none;
+  border: none;
+  color: var(--text-mid);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 500;
+  font-family: 'Inter', sans-serif;
+  padding: 6px 14px;
+  border-radius: 10px;
+  transition: color 0.15s, background 0.15s;
+  letter-spacing: 0.02em;
+}
+.bottom-nav button .bnav-icon { font-size: 20px; line-height: 1; }
+.bottom-nav button:hover { color: var(--accent); }
+.bottom-nav button.active { color: var(--accent); background: var(--accent-dim); }
+
+/* ── SECTION COMMON ── */
+.page-content { padding: 0 0 40px; }
+section.page-section { padding: 56px 40px; }
+.section-inner { max-width: 1100px; margin: 0 auto; }
+.section-label {
+  font-size: 12px; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 12px;
+}
+.section-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(26px, 3.5vw, 40px);
+  font-weight: 700; letter-spacing: -0.025em; color: var(--text);
+  margin-bottom: 14px; max-width: 560px;
+}
+.section-sub { font-size: 16px; color: var(--text-soft); max-width: 500px; line-height: 1.65; margin-bottom: 48px; }
+
+/* ── HERO ── */
+.hero {
+  padding: 56px 40px 48px;
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--accent-dim); color: var(--accent);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; padding: 6px 12px; border-radius: 6px;
+  margin-bottom: 20px; border: 1px solid #2A3060;
+}
+.hero-eyebrow::before {
+  content: ''; width: 6px; height: 6px;
+  background: var(--accent); border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(0.7); }
+}
+.hero h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(36px, 5vw, 58px);
+  font-weight: 700; line-height: 1.06;
+  letter-spacing: -0.03em; color: var(--text); margin-bottom: 20px;
+}
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero-sub { font-size: 17px; color: var(--text-soft); line-height: 1.65; margin-bottom: 36px; max-width: 420px; }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--accent); color: #fff; border: none;
+  padding: 13px 26px; border-radius: 10px; font-size: 15px; font-weight: 600;
+  cursor: pointer; text-decoration: none; display: inline-block;
+  transition: opacity 0.15s, transform 0.1s; font-family: 'Inter', sans-serif;
+}
+.btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
+.btn-secondary {
+  background: transparent; color: var(--text);
+  border: 1.5px solid var(--border-bright);
+  padding: 13px 26px; border-radius: 10px; font-size: 15px; font-weight: 600;
+  cursor: pointer; text-decoration: none; display: inline-block;
+  transition: border-color 0.15s, transform 0.1s; font-family: 'Inter', sans-serif;
+}
+.btn-secondary:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+.hero-card {
+  background: var(--surface); border: 1.5px solid var(--border);
+  border-radius: 20px; padding: 28px;
+  box-shadow: 0 0 60px rgba(91,107,248,0.08); position: relative; overflow: hidden;
+}
+.hero-card::before {
+  content: ''; position: absolute; top: -80px; right: -80px;
+  width: 240px; height: 240px;
+  background: radial-gradient(circle, rgba(91,107,248,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+.stat-box { background: var(--surface2); border-radius: 12px; padding: 14px; border: 1px solid var(--border); }
+.stat-box .num { font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: var(--text); letter-spacing: -0.02em; }
+.stat-box .lbl { font-size: 11px; color: var(--text-soft); margin-top: 2px; }
+.rank-bar-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-soft); margin-bottom: 6px; }
+.rank-track { height: 5px; background: var(--border); border-radius: 3px; overflow: hidden; margin-bottom: 14px; }
+.rank-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--accent), var(--green)); }
+.coach-tag { display: flex; align-items: center; gap: 10px; background: var(--accent-dim); border: 1px solid #2A3060; border-radius: 10px; padding: 12px 14px; }
+.coach-avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--green)); display: flex; align-items: center; justify-content: center; font-size: 15px; color: #fff; font-weight: 700; flex-shrink: 0; }
+.coach-tag .name { font-size: 13px; font-weight: 600; color: var(--text); }
+.coach-tag .role { font-size: 11px; color: var(--text-soft); }
+.online-dot { width: 8px; height: 8px; background: var(--green); border-radius: 50%; margin-left: auto; animation: pulse 2s infinite; }
+
+/* ── STATS BAR ── */
+.stats-bar { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--surface); }
+.stats-bar-inner { max-width: 1100px; margin: 0 auto; padding: 24px 40px; display: grid; grid-template-columns: repeat(4, 1fr); }
+.stat-item { text-align: center; padding: 0 20px; border-right: 1px solid var(--border); }
+.stat-item:last-child { border-right: none; }
+.stat-item .big { font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; letter-spacing: -0.03em; color: var(--text); }
+.stat-item .small { font-size: 12px; color: var(--text-soft); margin-top: 2px; }
+
+/* ── COACHING ── */
+.coaching-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.coaching-card {
+  border: 1.5px solid var(--border); border-radius: 16px; padding: 28px;
+  background: var(--surface); transition: border-color 0.2s, box-shadow 0.2s; position: relative; overflow: hidden;
+}
+.coaching-card:hover { border-color: var(--accent); box-shadow: 0 0 32px var(--accent-glow); }
+.coaching-card.featured { background: var(--surface2); border-color: var(--accent); box-shadow: 0 0 40px var(--accent-glow); }
+.card-badge { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 10px; border-radius: 5px; margin-bottom: 18px; background: var(--accent-dim); color: var(--accent); border: 1px solid #2A3060; }
+.featured .card-badge { background: var(--accent); color: #fff; border-color: var(--accent); }
+.card-title { font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); margin-bottom: 8px; }
+.card-desc { font-size: 14px; line-height: 1.6; color: var(--text-soft); margin-bottom: 22px; }
+.card-price { font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 700; letter-spacing: -0.03em; color: var(--text); margin-bottom: 4px; }
+.card-price span { font-size: 16px; font-weight: 400; color: var(--text-soft); }
+.card-features { list-style: none; margin: 18px 0 26px; }
+.card-features li { font-size: 13.5px; padding: 5px 0; display: flex; align-items: center; gap: 8px; color: var(--text-soft); border-bottom: 1px solid var(--border); }
+.card-features li:last-child { border-bottom: none; }
+.card-features li::before { content: '✓'; color: var(--green); font-weight: 700; font-size: 12px; flex-shrink: 0; }
+.card-btn { width: 100%; padding: 13px; border-radius: 9px; font-size: 14px; font-weight: 600; cursor: pointer; border: 1.5px solid var(--border-bright); background: transparent; color: var(--text); transition: all 0.15s; font-family: 'Inter', sans-serif; }
+.card-btn:hover, .featured .card-btn { background: var(--accent); color: #fff; border-color: var(--accent); }
+.add-to-cart-btn { width: 100%; padding: 9px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; border: none; background: var(--surface2); color: var(--text-soft); transition: all 0.15s; font-family: 'Inter', sans-serif; margin-top: 8px; }
+.add-to-cart-btn:hover { background: var(--accent-dim); color: var(--accent); }
+
+/* ── VBUCKS ── */
+.vbucks-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.vbucks-card {
+  background: var(--bg); border: 1.5px solid var(--border); border-radius: 14px; padding: 22px 18px;
+  text-align: center; transition: border-color 0.2s, box-shadow 0.2s; cursor: pointer; position: relative; overflow: hidden;
+}
+.vbucks-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--vbucks), #0080FF); opacity: 0; transition: opacity 0.2s; }
+.vbucks-card:hover { border-color: var(--vbucks); box-shadow: 0 0 24px rgba(0,191,255,0.12); }
+.vbucks-card:hover::before, .vbucks-card.popular::before { opacity: 1; }
+.vbucks-card.popular { border-color: var(--vbucks); box-shadow: 0 0 32px rgba(0,191,255,0.15); }
+.vbucks-icon-img { font-size: 32px; margin-bottom: 10px; display: block; }
+.vbucks-amount { font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: var(--vbucks); letter-spacing: -0.02em; margin-bottom: 4px; }
+.vbucks-label { font-size: 11px; color: var(--text-soft); letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 14px; }
+.vbucks-price { font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+.vbucks-sub { font-size: 11px; color: var(--text-soft); margin-bottom: 16px; }
+.vbucks-badge { display: inline-block; font-size: 10px; font-weight: 700; background: var(--vbucks-dim); color: var(--vbucks); border: 1px solid var(--vbucks); padding: 3px 8px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 14px; }
+.vbucks-btn { width: 100%; padding: 10px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; border: 1.5px solid var(--border-bright); background: transparent; color: var(--text); transition: all 0.15s; font-family: 'Inter', sans-serif; margin-bottom: 6px; }
+.vbucks-card:hover .vbucks-btn, .vbucks-card.popular .vbucks-btn { background: var(--vbucks); color: #000; border-color: var(--vbucks); }
+.vbucks-cart-btn { width: 100%; padding: 8px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; border: none; background: var(--surface2); color: var(--text-soft); transition: all 0.15s; font-family: 'Inter', sans-serif; }
+.vbucks-cart-btn:hover { background: var(--vbucks-dim); color: var(--vbucks); }
+
+/* ── CUSTOM ORDER ── */
+.custom-inner { max-width: 680px; margin: 0 auto; text-align: center; }
+.custom-form { background: var(--surface); border: 1.5px solid var(--border); border-radius: 20px; padding: 40px; margin-top: 12px; text-align: left; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.form-group label { font-size: 13px; font-weight: 600; color: var(--text-soft); letter-spacing: 0.02em; }
+.form-group input, .form-group select, .form-group textarea {
+  background: var(--surface2); border: 1.5px solid var(--border);
+  border-radius: 9px; padding: 11px 14px; font-size: 14px; color: var(--text);
+  font-family: 'Inter', sans-serif; outline: none; transition: border-color 0.15s; width: 100%; box-sizing: border-box;
+}
+.form-group input::placeholder, .form-group textarea::placeholder { color: var(--text-mid); }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--accent); }
+.form-group select option { background: var(--surface2); }
+.form-group textarea { resize: vertical; min-height: 100px; }
+.form-submit { width: 100%; padding: 14px; background: var(--accent); color: #fff; border: none; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; font-family: 'Inter', sans-serif; transition: opacity 0.15s; margin-top: 6px; }
+.form-submit:hover { opacity: 0.85; }
+
+/* ── REVIEWS ── */
+.reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.review-card { background: var(--bg); border: 1.5px solid var(--border); border-radius: 14px; padding: 22px; }
+.stars { color: var(--gold); font-size: 13px; letter-spacing: 2px; margin-bottom: 10px; }
+.review-text { font-size: 14px; line-height: 1.65; color: var(--text-soft); margin-bottom: 16px; font-style: italic; }
+.reviewer { display: flex; align-items: center; gap: 10px; }
+.reviewer-avatar { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--green)); display: flex; align-items: center; justify-content: center; font-size: 12px; color: #fff; font-weight: 700; }
+.reviewer-name { font-size: 13px; font-weight: 600; color: var(--text); }
+.reviewer-sub { font-size: 11px; color: var(--text-soft); }
+
+/* ── CTA BANNER ── */
+.cta-banner { padding: 80px 40px; text-align: center; background: var(--surface2); border-top: 1px solid var(--border); position: relative; overflow: hidden; }
+.cta-banner::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 600px; height: 300px; background: radial-gradient(ellipse, rgba(91,107,248,0.1) 0%, transparent 70%); pointer-events: none; }
+.cta-banner h2 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(28px,4vw,44px); font-weight: 700; color: var(--text); letter-spacing: -0.03em; margin-bottom: 12px; position: relative; }
+.cta-banner p { font-size: 16px; color: var(--text-soft); margin-bottom: 32px; position: relative; }
+
+/* ── FOOTER ── */
+footer { background: var(--bg); border-top: 1px solid var(--border); padding: 36px 40px; }
+.footer-inner { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+.footer-logo { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; color: var(--text); letter-spacing: -0.02em; }
+.footer-logo span { color: var(--accent); }
+.footer-links { display: flex; gap: 24px; list-style: none; }
+.footer-links a { font-size: 13px; color: var(--text-soft); text-decoration: none; transition: color 0.15s; }
+.footer-links a:hover { color: var(--text); }
+.footer-copy { font-size: 12px; color: var(--text-mid); }
+
+/* ── SETTINGS PAGE ── */
+.settings-page { padding: 40px; max-width: 680px; margin: 0 auto; }
+.settings-page h2 { font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700; margin-bottom: 32px; color: var(--text); letter-spacing: -0.02em; }
+.settings-section { margin-bottom: 36px; }
+.settings-section h3 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-soft); margin-bottom: 14px; }
+.settings-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px; overflow: hidden; }
+.settings-row { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid var(--border); }
+.settings-row:last-child { border-bottom: none; }
+.settings-row-label { font-size: 14px; font-weight: 500; color: var(--text); }
+.settings-row-sub { font-size: 12px; color: var(--text-soft); margin-top: 2px; }
+
+/* Toggle switch */
+.toggle { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
+.toggle input { opacity: 0; width: 0; height: 0; }
+.toggle-slider { position: absolute; inset: 0; background: var(--border-bright); border-radius: 12px; cursor: pointer; transition: background 0.2s; }
+.toggle-slider::before { content: ''; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: transform 0.2s; }
+.toggle input:checked + .toggle-slider { background: var(--accent); }
+.toggle input:checked + .toggle-slider::before { transform: translateX(20px); }
+
+/* Language grid */
+.lang-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 4px; }
+.lang-btn { padding: 10px 14px; background: var(--surface2); border: 1.5px solid var(--border); border-radius: 10px; color: var(--text-soft); font-size: 13px; font-weight: 500; cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.15s; display: flex; align-items: center; gap: 8px; }
+.lang-btn:hover { border-color: var(--accent); color: var(--text); }
+.lang-btn.active { border-color: var(--accent); background: var(--accent-dim); color: var(--accent); font-weight: 600; }
+.lang-flag { font-size: 18px; }
+
+/* Theme buttons */
+.theme-btns { display: flex; gap: 10px; }
+.theme-btn { flex: 1; padding: 12px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--surface2); color: var(--text-soft); font-size: 13px; font-weight: 500; cursor: pointer; font-family: 'Inter', sans-serif; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.15s; }
+.theme-btn:hover { border-color: var(--accent); color: var(--text); }
+.theme-btn.active { border-color: var(--accent); background: var(--accent-dim); color: var(--accent); font-weight: 600; }
+
+/* Account in settings */
+.account-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px; padding: 28px; margin-bottom: 12px; }
+.account-logged-in { text-align: center; }
+.account-avatar-big { width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--green)); display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 700; color: #fff; margin: 0 auto 14px; font-family: 'Space Grotesk', sans-serif; }
+.account-name { font-size: 20px; font-weight: 700; font-family: 'Space Grotesk', sans-serif; color: var(--text); margin-bottom: 4px; }
+.account-provider { font-size: 13px; color: var(--text-soft); margin-bottom: 20px; }
+.account-signed-out { text-align: center; padding: 8px 0; }
+.account-signed-out p { color: var(--text-soft); font-size: 14px; margin-bottom: 20px; line-height: 1.6; }
+.social-btns { display: flex; flex-direction: column; gap: 12px; }
+.social-btn { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 13px 20px; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; border: none; transition: opacity 0.15s, transform 0.1s; font-family: 'Inter', sans-serif; }
+.social-btn:hover { opacity: 0.88; transform: translateY(-1px); }
+.discord-btn { background: #5865F2; color: #fff; }
+.google-btn { background: #fff; color: #1A1614; border: 1.5px solid #E0E0E0 !important; border: none; }
+.signout-btn { width: 100%; padding: 12px; border-radius: 10px; background: transparent; border: 1.5px solid var(--border-bright); color: var(--red); font-size: 14px; font-weight: 600; cursor: pointer; font-family: 'Inter', sans-serif; margin-top: 12px; transition: background 0.15s; }
+.signout-btn:hover { background: rgba(224,82,82,0.08); }
+
+/* ── VBUCKS PAGE ── */
+.vbucks-page { padding: 40px; }
+
+/* ── CART PAGE ── */
+.cart-page { padding: 40px; max-width: 720px; margin: 0 auto; }
+.cart-page h2 { font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700; margin-bottom: 28px; color: var(--text); letter-spacing: -0.02em; }
+.cart-empty { text-align: center; padding: 80px 20px; color: var(--text-soft); }
+.cart-empty-icon { font-size: 56px; margin-bottom: 16px; }
+.cart-empty h3 { font-family: 'Space Grotesk', sans-serif; font-size: 22px; color: var(--text); margin-bottom: 8px; }
+.cart-items { display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; }
+.cart-item { display: flex; align-items: center; gap: 16px; background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px; padding: 16px 20px; }
+.cart-item-icon { font-size: 28px; flex-shrink: 0; }
+.cart-item-info { flex: 1; }
+.cart-item-name { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+.cart-item-sub { font-size: 12px; color: var(--text-soft); }
+.cart-item-price { font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700; color: var(--text); }
+.cart-item-remove { background: none; border: none; color: var(--text-mid); font-size: 18px; cursor: pointer; padding: 4px; border-radius: 6px; transition: color 0.15s; }
+.cart-item-remove:hover { color: var(--red); }
+.cart-summary { background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px; padding: 24px; }
+.cart-summary-row { display: flex; justify-content: space-between; font-size: 14px; color: var(--text-soft); padding: 6px 0; }
+.cart-summary-total { font-size: 18px; font-weight: 700; color: var(--text); border-top: 1px solid var(--border); margin-top: 12px; padding-top: 12px; display: flex; justify-content: space-between; }
+.cart-checkout-btn { width: 100%; margin-top: 16px; padding: 15px; background: var(--accent); color: #fff; border: none; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; font-family: 'Inter', sans-serif; transition: opacity 0.15s; }
+.cart-checkout-btn:hover { opacity: 0.85; }
+
+/* ── MODALS ── */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(6px); z-index: 500; display: none; align-items: center; justify-content: center; padding: 20px; }
+.modal-overlay.open { display: flex; }
+.modal { background: var(--surface); border: 1.5px solid var(--border-bright); border-radius: 20px; padding: 36px; width: 100%; max-width: 440px; position: relative; animation: modalIn 0.2s ease; max-height: 90vh; overflow-y: auto; }
+@keyframes modalIn { from { opacity: 0; transform: scale(0.96) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+.modal-close { position: absolute; top: 16px; right: 18px; background: var(--surface2); border: 1px solid var(--border); color: var(--text-soft); border-radius: 8px; width: 30px; height: 30px; cursor: pointer; font-size: 13px; display: flex; align-items: center; justify-content: center; transition: color 0.15s; }
+.modal-close:hover { color: var(--text); }
+.modal-logo { font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 16px; }
+.modal-logo span { color: var(--accent); }
+.modal-title { font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.02em; margin-bottom: 8px; }
+.modal-sub { font-size: 14px; color: var(--text-soft); line-height: 1.6; margin-bottom: 24px; }
+.modal-terms { font-size: 12px; color: var(--text-mid); text-align: center; }
+.modal-terms a { color: var(--accent); text-decoration: none; }
+
+/* User dropdown */
+.user-dropdown { position: fixed; top: 72px; right: 32px; background: var(--surface); border: 1.5px solid var(--border-bright); border-radius: 14px; min-width: 200px; z-index: 300; display: none; box-shadow: 0 8px 32px rgba(0,0,0,0.4); animation: modalIn 0.15s ease; }
+.user-dropdown.open { display: block; }
+.user-dropdown-header { padding: 14px 16px 10px; font-size: 13px; font-weight: 600; color: var(--text-soft); border-bottom: 1px solid var(--border); }
+.user-dropdown-links { list-style: none; padding: 8px 0; }
+.user-dropdown-links li a { display: block; padding: 9px 16px; font-size: 14px; color: var(--text); text-decoration: none; transition: background 0.1s; }
+.user-dropdown-links li a:hover { background: var(--surface2); }
+
+/* TOAST */
+.toast { position: fixed; bottom: 76px; right: 20px; background: var(--surface2); border: 1px solid var(--border-bright); color: var(--text); padding: 14px 20px; border-radius: 12px; font-size: 14px; font-weight: 500; box-shadow: 0 8px 32px rgba(0,0,0,0.4); z-index: 600; display: flex; align-items: center; gap: 10px; opacity: 0; transform: translateY(12px); transition: opacity 0.25s, transform 0.25s; pointer-events: none; }
+.toast.show { opacity: 1; transform: translateY(0); }
+.toast-icon { color: var(--green); font-size: 16px; }
+
+/* MOBILE */
+@media (max-width: 768px) {
+  nav { padding: 0 16px; }
+  .hero { grid-template-columns: 1fr; padding: 40px 20px 48px; gap: 32px; }
+  .hero-visual { display: none; }
+  .stats-bar-inner { grid-template-columns: repeat(2,1fr); padding: 20px; }
+  .stat-item { border-right: none; padding: 10px; }
+  section.page-section { padding: 40px 20px; }
+  .coaching-grid { grid-template-columns: 1fr; }
+  .vbucks-grid { grid-template-columns: repeat(2,1fr); }
+  .reviews-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .settings-page { padding: 24px 20px; }
+  .lang-grid { grid-template-columns: repeat(2,1fr); }
+  .cart-page { padding: 24px 20px; }
+  .vbucks-page { padding: 20px; }
+  .cta-banner { padding: 60px 20px; }
+  footer { padding: 28px 20px; }
+  .footer-inner { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ NAV ══════════ -->
+<nav>
+  <a class="nav-logo" onclick="showPage('home')">Leebs<span>.</span></a>
+  <div class="nav-right">
+    <!-- V-Bucks button -->
+    <button class="nav-vbucks-btn" onclick="showPage('vbucks')">
+      <span class="vb-nav-icon">💎</span> <span data-i18n="navVbucks">V-Bucks</span>
+    </button>
+    <!-- Cart -->
+    <button class="nav-cart-btn" onclick="showPage('cart')" title="Cart">
+      🛒
+      <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+    <!-- Sign in / user -->
+    <button class="nav-signin-btn" id="navSigninBtn" onclick="openModal('signinModal')" data-i18n="signIn">Sign in</button>
+    <button class="nav-user-btn" id="navUserBtn" onclick="toggleDropdown()">
+      <div class="nav-avatar" id="navAvatar"></div>
+      <span id="navUserName"></span>
+      <span style="font-size:10px;color:var(--text-soft);">▾</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ══════════ PAGES ══════════ -->
+
+<!-- HOME PAGE -->
+<div class="page active" id="page-home">
+  <div class="page-content">
+    <!-- Hero -->
+    <div class="hero" id="hero-section">
+      <div>
+        <div class="hero-eyebrow">Fortnite Coaching</div>
+        <h1><span data-i18n="heroTitle1">Level up.</span><br/><em data-i18n="heroTitle2">Get Unreal.</em></h1>
+        <p class="hero-sub" data-i18n="heroSub">1-on-1 coaching from an Unreal-ranked grinder. VOD reviews, live sessions, real results.</p>
+        <div class="hero-actions">
+          <button class="btn-primary" data-i18n="bookBtn" onclick="showPage('coaching')">Book a session</button>
+          <button class="btn-secondary" data-i18n="vbBtn" onclick="showPage('vbucks')">Get V-Bucks</button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card">
+          <div class="stat-row">
+            <div class="stat-box"><div class="num">Top 1%</div><div class="lbl">Global rank</div></div>
+            <div class="stat-box"><div class="num">340+</div><div class="lbl">Wins this season</div></div>
+            <div class="stat-box"><div class="num">98%</div><div class="lbl">Satisfaction</div></div>
+            <div class="stat-box"><div class="num">4.9★</div><div class="lbl">Average rating</div></div>
+          </div>
+          <div class="rank-bar-label"><span>Avg student rank gain</span><span style="color:var(--green);font-weight:600;">+82%</span></div>
+          <div class="rank-track"><div class="rank-fill" style="width:82%"></div></div>
+          <div class="coach-tag">
+            <div class="coach-avatar">L</div>
+            <div><div class="name">Leebs</div><div class="role">Unreal-ranked · Available now</div></div>
+            <div class="online-dot"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+      <div class="stats-bar-inner">
+        <div class="stat-item"><div class="big">500+</div><div class="small">Students coached</div></div>
+        <div class="stat-item"><div class="big">Unreal</div><div class="small">Coach rank</div></div>
+        <div class="stat-item"><div class="big">4.9★</div><div class="small">Average review</div></div>
+        <div class="stat-item"><div class="big">24h</div><div class="small">Response time</div></div>
+      </div>
+    </div>
+    <!-- CTA Banner -->
+    <div class="cta-banner">
+      <h2 data-i18n="ctaTitle">Ready to go Unreal?</h2>
+      <p data-i18n="ctaSub">Book your first session today. No commitment, just results.</p>
+      <button class="btn-primary" style="font-size:16px;padding:16px 36px;" onclick="showPage('coaching')">Book a session →</button>
+    </div>
+    <!-- Footer -->
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-logo">Leebs<span>.</span></div>
+        <ul class="footer-links">
+          <li><a onclick="showPage('coaching')" style="cursor:pointer;">Coaching</a></li>
+          <li><a onclick="showPage('vbucks')" style="cursor:pointer;">V-Bucks</a></li>
+          <li><a onclick="showPage('reviews')" style="cursor:pointer;">Reviews</a></li>
+          <li><a href="#">Discord</a></li>
+        </ul>
+        <div class="footer-copy">© 2026 Leebs. All rights reserved.</div>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<!-- COACHING PAGE -->
+<div class="page" id="page-coaching">
+  <section class="page-section">
+    <div class="section-inner">
+      <div class="section-label" data-i18n="coachingLabel">Coaching</div>
+      <h2 class="section-title" data-i18n="coachingTitle">Sessions built for your game</h2>
+      <p class="section-sub" data-i18n="coachingSub">Whether you're stuck in Bronze or pushing for Unreal, every session is tailored to where you are.</p>
+      <div class="coaching-grid">
+        <div class="coaching-card">
+          <span class="card-badge">Starter</span>
+          <div class="card-title">Single Session</div>
+          <div class="card-desc">A focused 60-minute dive into your gameplay. Fix fundamentals, leave with a clear action plan.</div>
+          <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:16px;">
+            <div class="card-price">$10<span> / session</span></div>
+          </div>
+          <ul class="card-features">
+            <li>60-min live session</li><li>VOD review included</li><li>Personalised feedback doc</li><li>Discord follow-up Q&A</li>
+          </ul>
+          <button class="card-btn" onclick="bookSession('Single Session','A focused 60-min session with VOD review and personalised feedback doc.','$10','coaching','🎮')">Book now</button>
+          <button class="add-to-cart-btn" onclick="addToCart({name:'Single Session',price:'$10',type:'coaching',icon:'🎮'})">+ Add to cart</button>
+        </div>
+        <div class="coaching-card featured">
+          <span class="card-badge">Most popular</span>
+          <div class="card-title">5-Session Pack</div>
+          <div class="card-desc">Five sessions to track real progress, with weekly check-ins. Half the price of buying solo.</div>
+          <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:8px;">
+            <div class="card-price">$25</div>
+            <div style="font-size:15px;text-decoration:line-through;color:var(--text-mid);font-family:'Space Grotesk',sans-serif;font-weight:600;">$50</div>
+          </div>
+          <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(0,198,162,0.15);border:1px solid rgba(0,198,162,0.3);color:var(--green);font-size:11px;font-weight:700;padding:4px 10px;border-radius:5px;letter-spacing:0.06em;margin-bottom:16px;">50% OFF · SAVE $25</div>
+          <ul class="card-features">
+            <li>5 × 60-min sessions</li><li>Weekly progress check-ins</li><li>Custom drill assignments</li><li>Priority Discord access</li><li>Rank guarantee tracking</li>
+          </ul>
+          <button class="card-btn" onclick="bookSession('5-Session Pack','5 × 60-min sessions with weekly check-ins, drills, and priority Discord access. 50% off.','$25','coaching','🎯')">Get the pack</button>
+          <button class="add-to-cart-btn" onclick="addToCart({name:'5-Session Pack',price:'$25',type:'coaching',icon:'🎯'})">+ Add to cart</button>
+        </div>
+        <div class="coaching-card">
+          <span class="card-badge">Team</span>
+          <div class="card-title">Duos Coaching</div>
+          <div class="card-desc">Bring your duo partner. Rotations, comms, and zone plays — coached together live.</div>
+          <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:16px;">
+            <div class="card-price">$35<span> / session</span></div>
+          </div>
+          <ul class="card-features">
+            <li>2 players, 1 session</li><li>Team comms review</li><li>Rotation & zone strategy</li><li>Replay breakdowns</li>
+          </ul>
+          <button class="card-btn" onclick="bookSession('Duos Coaching','2 players — rotations, comms, and zone strategy reviewed live together.','$35','coaching','👥')">Book duos</button>
+          <button class="add-to-cart-btn" onclick="addToCart({name:'Duos Coaching',price:'$35',type:'coaching',icon:'👥'})">+ Add to cart</button>
+        </div>
+        <div class="coaching-card">
+          <span class="card-badge">Elite</span>
+          <div class="card-title">Unreal Grind</div>
+          <div class="card-desc">Push session focused purely on Unreal-level mechanics, decision-making, and endgame play.</div>
+          <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:16px;">
+            <div class="card-price">$15<span> / session</span></div>
+          </div>
+          <ul class="card-features">
+            <li>60-min live session</li><li>Unreal-tier mechanics & game sense</li><li>Endgame VOD review</li><li>Discord follow-up Q&A</li>
+          </ul>
+          <button class="card-btn" onclick="bookSession('Unreal Grind','A focused session on Unreal-level mechanics, game sense, and endgame play.','$15','coaching','🏆')">Book now</button>
+          <button class="add-to-cart-btn" onclick="addToCart({name:'Unreal Grind',price:'$15',type:'coaching',icon:'🏆'})">+ Add to cart</button>
+        </div>
+      </div>
+      <!-- Custom Order -->
+      <div style="margin-top:64px;">
+        <div class="custom-inner" style="max-width:100%;">
+          <div class="section-label" style="text-align:center;">Custom Order</div>
+          <h2 class="section-title" style="text-align:center;max-width:100%;">Need something specific?</h2>
+          <p class="section-sub" style="text-align:center;max-width:100%;">Want a coaching plan tailored to a specific goal or something else entirely? Fill this in.</p>
+          <div class="custom-form" style="max-width:680px;margin:0 auto;">
+            <div class="form-row">
+              <div class="form-group"><label>Your name</label><input type="text" id="co-name" placeholder="e.g. DaKreep" /></div>
+              <div class="form-group"><label>Discord tag</label><input type="text" id="co-discord-custom" placeholder="e.g. dakreep#1234" /></div>
+            </div>
+            <div class="form-group">
+              <label>What are you looking for?</label>
+              <select id="co-type">
+                <option value="">Select a type…</option>
+                <option>Custom coaching plan</option>
+                <option>Custom V-Bucks amount</option>
+                <option>Rank boost consultation</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Tell me more</label><textarea id="co-notes" placeholder="Describe what you need, your current rank, goals, budget…"></textarea></div>
+            <button class="form-submit" onclick="submitCustomOrder()">Send custom order</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- V-BUCKS PAGE -->
+<div class="page" id="page-vbucks">
+  <section class="page-section">
+    <div class="section-inner">
+      <div class="section-label" data-i18n="vbLabel">V-Bucks</div>
+      <h2 class="section-title" data-i18n="vbTitle">Top up your V-Bucks</h2>
+      <p class="section-sub" data-i18n="vbSub">Get Fortnite V-Bucks delivered to your account. Fast, safe, and always at the best price.</p>
+      <div class="vbucks-grid">
+        <div class="vbucks-card">
+          <span class="vbucks-icon-img">💎</span>
+          <div class="vbucks-amount">800</div>
+          <div class="vbucks-label">V-Bucks</div>
+          <div class="vbucks-price">$8.99</div>
+          <div class="vbucks-sub">Delivered in &lt;1 hour</div>
+          <button class="vbucks-btn" onclick="orderVbucks('800','$8.99')">Order now</button>
+          <button class="vbucks-cart-btn" onclick="addToCart({name:'800 V-Bucks',price:'$8.99',type:'vbucks',icon:'💎'})">+ Cart</button>
+        </div>
+        <div class="vbucks-card popular">
+          <span class="vbucks-badge">Best value</span>
+          <span class="vbucks-icon-img">💎</span>
+          <div class="vbucks-amount">2,400</div>
+          <div class="vbucks-label">V-Bucks</div>
+          <div class="vbucks-price">$22.99</div>
+          <div class="vbucks-sub">Delivered in &lt;1 hour</div>
+          <button class="vbucks-btn" onclick="orderVbucks('2,400','$22.99')">Order now</button>
+          <button class="vbucks-cart-btn" onclick="addToCart({name:'2,400 V-Bucks',price:'$22.99',type:'vbucks',icon:'💎'})">+ Cart</button>
+        </div>
+        <div class="vbucks-card">
+          <span class="vbucks-icon-img">💎</span>
+          <div class="vbucks-amount">4,500</div>
+          <div class="vbucks-label">V-Bucks</div>
+          <div class="vbucks-price">$36.99</div>
+          <div class="vbucks-sub">Delivered in &lt;1 hour</div>
+          <button class="vbucks-btn" onclick="orderVbucks('4,500','$36.99')">Order now</button>
+          <button class="vbucks-cart-btn" onclick="addToCart({name:'4,500 V-Bucks',price:'$36.99',type:'vbucks',icon:'💎'})">+ Cart</button>
+        </div>
+        <div class="vbucks-card">
+          <span class="vbucks-icon-img">💎</span>
+          <div class="vbucks-amount">12,500</div>
+          <div class="vbucks-label">V-Bucks</div>
+          <div class="vbucks-price">$89.99</div>
+          <div class="vbucks-sub">Delivered in &lt;1 hour</div>
+          <button class="vbucks-btn" onclick="orderVbucks('12,500','$89.99')">Order now</button>
+          <button class="vbucks-cart-btn" onclick="addToCart({name:'12,500 V-Bucks',price:'$89.99',type:'vbucks',icon:'💎'})">+ Cart</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- REVIEWS PAGE -->
+<div class="page" id="page-reviews">
+  <section class="page-section">
+    <div class="section-inner">
+      <div class="section-label" data-i18n="reviewsLabel">Reviews</div>
+      <h2 class="section-title" data-i18n="reviewsTitle">What students say</h2>
+      <p class="section-sub" data-i18n="reviewsSub">Real feedback from real players.</p>
+
+      <div class="custom-form" style="max-width:680px;margin:0 0 40px;">
+        <div class="card-title" style="margin-bottom:14px;">Leave a review</div>
+        <div class="form-group">
+          <label>Rating</label>
+          <select id="rev-stars">
+            <option value="5">★★★★★ (5)</option>
+            <option value="4">★★★★☆ (4)</option>
+            <option value="3">★★★☆☆ (3)</option>
+            <option value="2">★★☆☆☆ (2)</option>
+            <option value="1">★☆☆☆☆ (1)</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Service used</label><input type="text" id="rev-sub" placeholder="e.g. Single session · Gold III" /></div>
+        <div class="form-group"><label>Your review</label><textarea id="rev-text" placeholder="Tell us about your session…"></textarea></div>
+        <button class="form-submit" onclick="submitReview()">Submit review</button>
+      </div>
+
+      <div class="reviews-grid" id="reviewsGrid"></div>
+    </div>
+  </section>
+</div>
+
+<!-- CART PAGE -->
+<div class="page" id="page-cart">
+  <div class="cart-page">
+    <h2>🛒 Your Cart</h2>
+    <div id="cartContent">
+      <div class="cart-empty" id="cartEmpty">
+        <div class="cart-empty-icon">🛒</div>
+        <h3>Your cart is empty</h3>
+        <p style="margin-top:8px;">Add coaching sessions or V-Bucks to get started.</p>
+        <button class="btn-primary" style="margin-top:20px;" onclick="showPage('coaching')">Browse Coaching</button>
+      </div>
+      <div id="cartItems" style="display:none;">
+        <div class="cart-items" id="cartItemsList"></div>
+        <div class="cart-summary">
+          <div id="cartSummaryRows"></div>
+          <div class="cart-summary-total">
+            <span>Total</span>
+            <span id="cartTotal">$0</span>
+          </div>
+          <button class="cart-checkout-btn" onclick="cartCheckout()">Pay All Orders →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SETTINGS PAGE -->
+<div class="page" id="page-settings">
+  <div class="settings-page">
+    <h2 data-i18n="settingsTitle">Settings</h2>
+
+    <!-- Account section -->
+    <div class="settings-section">
+      <h3>Account</h3>
+      <div class="account-card" id="settingsAccountCard">
+        <div class="account-signed-out" id="settingsSignedOut">
+          <p>Sign in to book sessions, track orders, and manage your coaching history.</p>
+          <div class="social-btns">
+            <button class="social-btn google-btn" onclick="signInWith('Google')">
+              <svg width="20" height="20" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+              Continue with Google
+            </button>
+          </div>
+        </div>
+        <div class="account-logged-in" id="settingsLoggedIn" style="display:none;">
+          <div class="account-avatar-big" id="settingsAvatar"></div>
+          <div class="account-name" id="settingsName"></div>
+          <div class="account-provider" id="settingsProvider"></div>
+          <button class="signout-btn" onclick="signOut()">Sign out</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Theme -->
+    <div class="settings-section">
+      <h3>Appearance</h3>
+      <div class="theme-btns">
+        <button class="theme-btn active" id="themeDark" onclick="setTheme('dark')">🌙 Dark</button>
+        <button class="theme-btn" id="themeLight" onclick="setTheme('light')">☀️ Light</button>
+      </div>
+    </div>
+
+    <!-- Language -->
+    <div class="settings-section">
+      <h3>Language</h3>
+      <div class="lang-grid">
+        <button class="lang-btn active" data-lang="en" onclick="setLang(this,'en')"><span class="lang-flag">🇺🇸</span> English</button>
+        <button class="lang-btn" data-lang="es" onclick="setLang(this,'es')"><span class="lang-flag">🇪🇸</span> Español</button>
+        <button class="lang-btn" data-lang="fr" onclick="setLang(this,'fr')"><span class="lang-flag">🇫🇷</span> Français</button>
+        <button class="lang-btn" data-lang="de" onclick="setLang(this,'de')"><span class="lang-flag">🇩🇪</span> Deutsch</button>
+        <button class="lang-btn" data-lang="pt" onclick="setLang(this,'pt')"><span class="lang-flag">🇧🇷</span> Português</button>
+        <button class="lang-btn" data-lang="ar" onclick="setLang(this,'ar')"><span class="lang-flag">🇸🇦</span> العربية</button>
+        <button class="lang-btn" data-lang="tr" onclick="setLang(this,'tr')"><span class="lang-flag">🇹🇷</span> Türkçe</button>
+        <button class="lang-btn" data-lang="ja" onclick="setLang(this,'ja')"><span class="lang-flag">🇯🇵</span> 日本語</button>
+        <button class="lang-btn" data-lang="ko" onclick="setLang(this,'ko')"><span class="lang-flag">🇰🇷</span> 한국어</button>
+        <button class="lang-btn" data-lang="zh" onclick="setLang(this,'zh')"><span class="lang-flag">🇨🇳</span> 中文</button>
+        <button class="lang-btn" data-lang="ru" onclick="setLang(this,'ru')"><span class="lang-flag">🇷🇺</span> Русский</button>
+        <button class="lang-btn" data-lang="nl" onclick="setLang(this,'nl')"><span class="lang-flag">🇳🇱</span> Nederlands</button>
+      </div>
+    </div>
+
+    <!-- Notifications -->
+    <div class="settings-section">
+      <h3>Notifications</h3>
+      <div class="settings-card">
+        <div class="settings-row">
+          <div><div class="settings-row-label">Order updates</div><div class="settings-row-sub">Get notified when your order is ready</div></div>
+          <label class="toggle"><input type="checkbox" checked onchange="savePref('notif_orders',this.checked)"><span class="toggle-slider"></span></label>
+        </div>
+        <div class="settings-row">
+          <div><div class="settings-row-label">Session reminders</div><div class="settings-row-sub">Reminder before your coaching session</div></div>
+          <label class="toggle"><input type="checkbox" checked onchange="savePref('notif_sessions',this.checked)"><span class="toggle-slider"></span></label>
+        </div>
+        <div class="settings-row">
+          <div><div class="settings-row-label">Promotions & deals</div><div class="settings-row-sub">Discount codes and special offers</div></div>
+          <label class="toggle"><input type="checkbox" onchange="savePref('notif_promos',this.checked)"><span class="toggle-slider"></span></label>
+        </div>
+      </div>
+    </div>
+
+    <!-- About -->
+    <div class="settings-section">
+      <h3>About</h3>
+      <div class="settings-card">
+        <div class="settings-row"><div class="settings-row-label">Version</div><span style="font-size:13px;color:var(--text-soft);">2.0.0</span></div>
+        <div class="settings-row"><div class="settings-row-label">Discord</div><a href="#" style="font-size:13px;color:var(--accent);">Join our server</a></div>
+        <div class="settings-row"><div class="settings-row-label">Privacy Policy</div><a href="#" style="font-size:13px;color:var(--accent);">View</a></div>
+        <div class="settings-row"><div class="settings-row-label">Terms of Service</div><a href="#" style="font-size:13px;color:var(--accent);">View</a></div>
+      </div>
+    </div>
+
+    <!-- Firebase badge -->
+    <div style="text-align:center;padding:12px;background:var(--surface);border:1px solid var(--border);border-radius:12px;font-size:12px;color:var(--text-soft);">
+      🔥 Firebase Ready — connect your config in the script section to go live
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ BOTTOM NAV ══════════ -->
+<div class="bottom-nav">
+  <button onclick="showPage('home')" id="bnav-home" class="active">
+    <span class="bnav-icon">🏠</span><span data-i18n="navHome">Home</span>
+  </button>
+  <button onclick="showPage('coaching')" id="bnav-coaching">
+    <span class="bnav-icon">🎮</span><span data-i18n="navCoaching">Coaching</span>
+  </button>
+  <button onclick="showPage('vbucks')" id="bnav-vbucks">
+    <span class="bnav-icon">💎</span><span data-i18n="navVbucks">V-Bucks</span>
+  </button>
+  <button onclick="showPage('reviews')" id="bnav-reviews">
+    <span class="bnav-icon">⭐</span><span data-i18n="navReviews">Reviews</span>
+  </button>
+  <button onclick="showPage('cart')" id="bnav-cart">
+    <span class="bnav-icon">🛒</span><span data-i18n="navCart">Cart</span>
+  </button>
+  <button onclick="showPage('settings')" id="bnav-settings">
+    <span class="bnav-icon">⚙️</span><span data-i18n="navSettings">Settings</span>
+  </button>
+</div>
+
+<!-- ══════════ SIGN IN MODAL ══════════ -->
+<div class="modal-overlay" id="signinModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('signinModal')">✕</button>
+    <div class="modal-logo">Leebs<span>.</span></div>
+    <h2 class="modal-title">Sign in to continue</h2>
+    <p class="modal-sub">Create an account to book sessions, track orders, and manage your coaching history.</p>
+    <div class="social-btns">
+      <button class="social-btn google-btn" onclick="signInWith('Google')">
+        <svg width="20" height="20" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+        Continue with Google
+      </button>
+    </div>
+    <p class="modal-terms">By signing in you agree to our <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.</p>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('checkoutModal')">✕</button>
+    <h2 class="modal-title" id="checkout-title">Book Session</h2>
+    <p class="modal-sub" id="checkout-desc">Fill in your details and Leebs will confirm via Discord within 24h.</p>
+    <div id="checkout-body">
+      <div class="form-group"><label>Your Fortnite username</label><input type="text" id="co-username" placeholder="e.g. SniperKing99" /></div>
+      <div class="form-group"><label>Discord tag</label><input type="text" id="co-discord" placeholder="e.g. sniperkingyt#0001" /></div>
+      <div class="form-group">
+        <label>Current rank</label>
+        <select id="co-rank">
+          <option value="">Select your rank…</option>
+          <option>Bronze I–III</option><option>Silver I–III</option><option>Gold I–III</option>
+          <option>Platinum I–III</option><option>Diamond I–III</option>
+          <option>Elite</option><option>Champion</option><option>Unreal</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Goal / anything to add (optional)</label><textarea id="co-goal" placeholder="e.g. I want to hit Diamond before Season 8 ends…" style="min-height:70px;"></textarea></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin:8px 0 16px;">
+        <span style="font-size:14px;color:var(--text-soft);">Total</span>
+        <span id="checkout-price" style="font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700;color:var(--text);">$10</span>
+      </div>
+      <button class="form-submit" id="checkout-pay-btn" onclick="submitCheckout()">Confirm booking</button>
+      <div id="mysr-checkout" class="mysr-form" style="margin-top:16px;"></div>
+    </div>
+    <div id="checkout-success" style="display:none;text-align:center;padding:20px 0;">
+      <div style="font-size:48px;margin-bottom:12px;">🎮</div>
+      <h3 style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;margin-bottom:8px;color:var(--text);">You're booked!</h3>
+      <p style="color:var(--text-soft);font-size:14px;line-height:1.6;">Leebs will DM you on Discord within 24 hours to confirm your slot. Get warmed up! 💪</p>
+      <button class="form-submit" style="margin-top:20px;" onclick="closeModal('checkoutModal')">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- VBUCKS MODAL -->
+<div class="modal-overlay" id="vbucksModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('vbucksModal')">✕</button>
+    <h2 class="modal-title">Order V-Bucks</h2>
+    <div id="vb-body">
+      <div style="display:flex;align-items:center;justify-content:center;gap:10px;background:var(--vbucks-dim);border:1px solid rgba(0,191,255,0.2);border-radius:10px;padding:14px;margin-bottom:20px;">
+        <span style="font-size:24px;">💎</span>
+        <span id="vb-amount-label" style="font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;color:var(--vbucks);">1,000 V-Bucks</span>
+        <span id="vb-price-label" style="font-size:16px;color:var(--text-soft);margin-left:6px;">· $7</span>
+      </div>
+      <div class="form-group"><label>Epic Games username</label><input type="text" id="vb-epic" placeholder="Your Epic Games display name" /></div>
+      <div class="form-group"><label>Email (for order confirmation)</label><input type="email" id="vb-email" placeholder="you@email.com" /></div>
+      <div class="form-group">
+        <label>Platform</label>
+        <select id="vb-platform">
+          <option value="">Select platform…</option>
+          <option>PC</option><option>PlayStation</option><option>Xbox</option><option>Nintendo Switch</option><option>Mobile</option>
+        </select>
+      </div>
+      <button class="form-submit" id="vb-pay-btn" style="background:var(--vbucks);color:#000;" onclick="submitVbucks()">Place order</button>
+      <div id="mysr-vbucks" class="mysr-form" style="margin-top:16px;"></div>
+    </div>
+    <div id="vb-success" style="display:none;text-align:center;padding:20px 0;">
+      <div style="font-size:48px;margin-bottom:12px;">💎</div>
+      <h3 style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;margin-bottom:8px;color:var(--text);">Order placed!</h3>
+      <p style="color:var(--text-soft);font-size:14px;line-height:1.6;">Your V-Bucks will be delivered within 1 hour. Check your email for confirmation.</p>
+      <button class="form-submit" style="margin-top:20px;" onclick="closeModal('vbucksModal')">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- CART CHECKOUT MODAL -->
+<div class="modal-overlay" id="cartCheckoutModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('cartCheckoutModal')">✕</button>
+    <h2 class="modal-title">Complete Payment</h2>
+    <p class="modal-sub" id="cartCheckoutSummary">Review your orders and confirm.</p>
+    <div id="cartCheckoutBody">
+      <div class="form-group"><label>Your Fortnite username</label><input type="text" id="cart-username" placeholder="e.g. SniperKing99" /></div>
+      <div class="form-group"><label>Discord tag</label><input type="text" id="cart-discord" placeholder="e.g. sniperkingyt#0001" /></div>
+      <div class="form-group"><label>Email (for confirmation)</label><input type="email" id="cart-email" placeholder="you@email.com" /></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin:8px 0 16px;">
+        <span style="font-size:14px;color:var(--text-soft);">Total</span>
+        <span id="cartCheckoutTotal" style="font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700;color:var(--text);">$0</span>
+      </div>
+      <button class="form-submit" id="cart-pay-btn" onclick="submitCartCheckout()">Pay Now</button>
+      <div id="mysr-cart" class="mysr-form" style="margin-top:16px;"></div>
+    </div>
+    <div id="cartCheckoutSuccess" style="display:none;text-align:center;padding:20px 0;">
+      <div style="font-size:48px;margin-bottom:12px;">✅</div>
+      <h3 style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;margin-bottom:8px;color:var(--text);">All orders placed!</h3>
+      <p style="color:var(--text-soft);font-size:14px;line-height:1.6;">Leebs will be in touch via Discord within 24h to confirm everything.</p>
+      <button class="form-submit" style="margin-top:20px;" onclick="clearCartAndClose()">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- USER DROPDOWN -->
+<div class="user-dropdown" id="userDropdown">
+  <div class="user-dropdown-header" id="user-dropdown-name"></div>
+  <ul class="user-dropdown-links">
+    <li><a href="#" onclick="showPage('cart');closeDropdown()">My cart</a></li>
+    <li><a href="#" onclick="showPage('settings');closeDropdown()">Settings</a></li>
+    <li><a href="#" onclick="signOut()" style="color:var(--red);">Sign out</a></li>
+  </ul>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon" id="toastIcon">✓</span>
+  <span id="toast-msg"></span>
+</div>
+
+<!-- ══════════ FIREBASE CONFIG ══════════ -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut as fbSignOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, addDoc, getDocs, query, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyACikfuwMlopbVWjSkoGDr4b6fRM498WII",
+  authDomain: "leebs-c1835.firebaseapp.com",
+  projectId: "leebs-c1835",
+  storageBucket: "leebs-c1835.firebasestorage.app",
+  messagingSenderId: "366222096933",
+  appId: "1:366222096933:web:6956dca951a3ff97641dcc"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const googleProvider = new GoogleAuthProvider();
+
+// Expose Firebase pieces to the global app script (which is non-module)
+window.fb = {
+  auth, db,
+  googleLogin: () => signInWithPopup(auth, googleProvider),
+  signOut: () => fbSignOut(auth),
+  addOrder: (data) => addDoc(collection(db, 'orders'), { ...data, userId: auth.currentUser?.uid || null, createdAt: serverTimestamp() }),
+  addReview: (data) => addDoc(collection(db, 'reviews'), { ...data, userId: auth.currentUser?.uid || null, createdAt: serverTimestamp() }),
+  getReviews: async () => {
+    const q = query(collection(db, 'reviews'), orderBy('createdAt', 'desc'), limit(30));
+    const snap = await getDocs(q);
+    return snap.docs.map(d => d.data());
+  }
+};
+
+onAuthStateChanged(auth, (user) => {
+  if (window.onFirebaseAuthChange) window.onFirebaseAuthChange(user);
+});
+
+window.dispatchEvent(new Event('firebase-ready'));
+</script>
+
+<!-- ══════════ APP SCRIPT ══════════ -->
+<script>
+// ── State ──────────────────────────────────────────
+let currentUser = null;
+let pendingAction = null;
+let cart = [];
+let currentPage = 'home';
+
+// ── Page navigation ────────────────────────────────
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.bottom-nav button').forEach(b => b.classList.remove('active'));
+  const page = document.getElementById('page-' + id);
+  if (page) {
+    page.classList.add('active');
+    page.scrollTop = 0;
+  }
+  const btn = document.getElementById('bnav-' + id);
+  if (btn) btn.classList.add('active');
+  currentPage = id;
+  closeDropdown();
+}
+
+// ── Toast ──────────────────────────────────────────
+function toast(msg, icon = '✓') {
+  const el = document.getElementById('toast');
+  document.getElementById('toastIcon').textContent = icon;
+  document.getElementById('toast-msg').textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 3200);
+}
+
+// ── Modals ─────────────────────────────────────────
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow = '';
+  if (id === 'checkoutModal') {
+    document.getElementById('checkout-body').style.display = '';
+    document.getElementById('checkout-success').style.display = 'none';
+    document.getElementById('mysr-checkout').innerHTML = '';
+    document.getElementById('checkout-pay-btn').style.display = '';
+  }
+  if (id === 'vbucksModal') {
+    document.getElementById('vb-body').style.display = '';
+    document.getElementById('vb-success').style.display = 'none';
+    document.getElementById('mysr-vbucks').innerHTML = '';
+    document.getElementById('vb-pay-btn').style.display = '';
+  }
+  if (id === 'cartCheckoutModal') {
+    document.getElementById('cartCheckoutBody').style.display = '';
+    document.getElementById('cartCheckoutSuccess').style.display = 'none';
+    document.getElementById('mysr-cart').innerHTML = '';
+    document.getElementById('cart-pay-btn').style.display = '';
+  }
+}
+document.querySelectorAll('.modal-overlay').forEach(el => {
+  el.addEventListener('click', e => { if (e.target === el) closeModal(el.id); });
+});
+
+// ── Auth ───────────────────────────────────────────
+function requireSignIn(action) {
+  if (currentUser) { action(); return; }
+  pendingAction = action;
+  openModal('signinModal');
+}
+
+function signInWith(provider) {
+  if (!window.fb) { toast('Connecting to Firebase…', '🔥'); return; }
+  window.fb.googleLogin().then(result => {
+    const u = result.user;
+    currentUser = { name: u.displayName || u.email || 'Player', provider: 'Google', uid: u.uid };
+    closeModal('signinModal');
+    updateNavUser();
+    updateSettingsAccount();
+    toast(`Signed in with Google 👋`, '✓');
+    if (pendingAction) { setTimeout(() => { pendingAction(); pendingAction = null; }, 300); }
+  }).catch(err => {
+    toast('Sign in failed: ' + err.message, '⚠️');
+  });
+}
+
+window.onFirebaseAuthChange = function(user) {
+  if (user) {
+    currentUser = { name: user.displayName || user.email || 'Player', provider: 'Google', uid: user.uid };
+  } else {
+    currentUser = null;
+  }
+  updateNavUser();
+  updateSettingsAccount();
+};
+
+function signOut() {
+  if (window.fb) window.fb.signOut();
+  currentUser = null;
+  closeDropdown();
+  updateNavUser();
+  updateSettingsAccount();
+  toast('Signed out.', '👋');
+}
+
+function updateNavUser() {
+  const signInBtn = document.getElementById('navSigninBtn');
+  const userBtn = document.getElementById('navUserBtn');
+  if (currentUser) {
+    signInBtn.style.display = 'none';
+    userBtn.style.display = 'flex';
+    document.getElementById('navAvatar').textContent = currentUser.name[0].toUpperCase();
+    document.getElementById('navUserName').textContent = currentUser.name;
+    document.getElementById('user-dropdown-name').textContent = 'Signed in as ' + currentUser.name;
+  } else {
+    signInBtn.style.display = '';
+    userBtn.style.display = 'none';
+  }
+}
+
+function updateSettingsAccount() {
+  const out = document.getElementById('settingsSignedOut');
+  const inn = document.getElementById('settingsLoggedIn');
+  if (currentUser) {
+    out.style.display = 'none';
+    inn.style.display = '';
+    document.getElementById('settingsAvatar').textContent = currentUser.name[0].toUpperCase();
+    document.getElementById('settingsName').textContent = currentUser.name;
+    document.getElementById('settingsProvider').textContent = 'Signed in with ' + currentUser.provider;
+  } else {
+    out.style.display = '';
+    inn.style.display = 'none';
+  }
+}
+
+function toggleDropdown() {
+  document.getElementById('userDropdown').classList.toggle('open');
+}
+function closeDropdown() {
+  document.getElementById('userDropdown').classList.remove('open');
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest('#navUserBtn') && !e.target.closest('#userDropdown')) closeDropdown();
+});
+
+// ── Booking ────────────────────────────────────────
+function bookSession(title, desc, price) {
+  requireSignIn(() => {
+    document.getElementById('checkout-title').textContent = title;
+    document.getElementById('checkout-desc').textContent = desc;
+    document.getElementById('checkout-price').textContent = price;
+    document.getElementById('checkout-body').style.display = '';
+    document.getElementById('checkout-success').style.display = 'none';
+    openModal('checkoutModal');
+  });
+}
+
+// ── PayPal payment ─────────────────────────────────
+const PAYPAL_CLIENT_ID = 'AZEyFhigJ9MHIgrBWAKugiODR8-gp830OspwrWzITWyS7tv6bKIZF5RvGhvxndmxp9amqQxq6pg4LvPa';
+
+function paypalThankYouUrl(orderId) {
+  const base = new URL('thankyou.html', window.location.href);
+  base.searchParams.set('orderId', orderId);
+  return base.toString();
+}
+
+function mountMoyasarPayment(containerId, payBtnId, amountUSD, description, orderId) {
+  document.getElementById(payBtnId).style.display = 'none';
+  const el = document.getElementById(containerId);
+  el.innerHTML = '';
+
+  if (!window.paypal) {
+    el.innerHTML = '<p style="color:#f55;">Payment system failed to load. Please refresh and try again.</p>';
+    return;
+  }
+
+  paypal.Buttons({
+    style: { layout: 'vertical', color: 'gold', shape: 'rect', label: 'paypal' },
+    createOrder: function (data, actions) {
+      return actions.order.create({
+        purchase_units: [{
+          description: description,
+          amount: { value: amountUSD.toFixed(2), currency_code: 'USD' }
+        }]
+      });
+    },
+    onApprove: function (data, actions) {
+      return actions.order.capture().then(function (details) {
+        window.location.href = paypalThankYouUrl(orderId);
+      });
+    },
+    onError: function (err) {
+      toast('Payment failed: ' + err, '⚠️');
+    }
+  }).render('#' + containerId);
+}
+
+function submitCheckout() {
+  const username = document.getElementById('co-username').value.trim();
+  const discord = document.getElementById('co-discord').value.trim();
+  const rank = document.getElementById('co-rank').value;
+  const goal = document.getElementById('co-goal').value.trim();
+  if (!username || !discord || !rank) { toast('Please fill in all required fields.', '⚠️'); return; }
+  const title = document.getElementById('checkout-title').textContent;
+  const priceText = document.getElementById('checkout-price').textContent;
+  const amountUSD = parseFloat(priceText.replace('$', ''));
+  if (!window.fb) { toast('Connecting to Firebase…', '🔥'); return; }
+  window.fb.addOrder({ type: 'coaching', service: title, price: priceText, username, discord, rank, goal, paymentStatus: 'pending' })
+    .then(docRef => {
+      mountMoyasarPayment('mysr-checkout', 'checkout-pay-btn', amountUSD, title, docRef.id);
+    })
+    .catch(err => toast('Could not start checkout: ' + err.message, '⚠️'));
+}
+
+// ── V-Bucks ────────────────────────────────────────
+function orderVbucks(amount, price) {
+  requireSignIn(() => {
+    document.getElementById('vb-amount-label').textContent = amount + ' V-Bucks';
+    document.getElementById('vb-price-label').textContent = '· ' + price;
+    document.getElementById('vb-body').style.display = '';
+    document.getElementById('vb-success').style.display = 'none';
+    openModal('vbucksModal');
+  });
+}
+
+function submitVbucks() {
+  const epic = document.getElementById('vb-epic').value.trim();
+  const email = document.getElementById('vb-email').value.trim();
+  const platform = document.getElementById('vb-platform').value;
+  if (!epic || !email || !platform) { toast('Please fill in all fields.', '⚠️'); return; }
+  const amount = document.getElementById('vb-amount-label').textContent;
+  const priceText = document.getElementById('vb-price-label').textContent.replace('·', '').trim();
+  const amountUSD = parseFloat(priceText.replace('$', ''));
+  if (!window.fb) { toast('Connecting to Firebase…', '🔥'); return; }
+  window.fb.addOrder({ type: 'vbucks', amount, price: priceText, epic, email, platform, paymentStatus: 'pending' })
+    .then(docRef => {
+      mountMoyasarPayment('mysr-vbucks', 'vb-pay-btn', amountUSD, amount + ' V-Bucks', docRef.id);
+    })
+    .catch(err => toast('Could not start checkout: ' + err.message, '⚠️'));
+}
+
+// ── Custom Order ───────────────────────────────────
+function submitCustomOrder() {
+  const name = document.getElementById('co-name').value.trim();
+  const discord = document.getElementById('co-discord-custom').value.trim();
+  const type = document.getElementById('co-type').value;
+  const notes = document.getElementById('co-notes').value.trim();
+  if (!name || !discord || !type) { toast('Please fill in all required fields.', '⚠️'); return; }
+  if (window.fb) {
+    window.fb.addOrder({ type: 'custom', name, discord, requestType: type, notes }).catch(console.error);
+  }
+  toast('Custom order sent! Leebs will DM you on Discord. ✅', '✓');
+  document.getElementById('co-name').value = '';
+  document.getElementById('co-discord-custom').value = '';
+  document.getElementById('co-type').value = '';
+  document.getElementById('co-notes').value = '';
+}
+
+// ── Cart ───────────────────────────────────────────
+function addToCart(item) {
+  cart.push({ ...item, id: Date.now() + Math.random() });
+  renderCart();
+  toast(item.name + ' added to cart!', '🛒');
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(i => i.id !== id);
+  renderCart();
+}
+
+function renderCart() {
+  const badge = document.getElementById('cartBadge');
+  badge.textContent = cart.length;
+  badge.classList.toggle('visible', cart.length > 0);
+
+  const empty = document.getElementById('cartEmpty');
+  const items = document.getElementById('cartItems');
+
+  if (cart.length === 0) {
+    empty.style.display = '';
+    items.style.display = 'none';
+    return;
+  }
+  empty.style.display = 'none';
+  items.style.display = '';
+
+  const list = document.getElementById('cartItemsList');
+  list.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <span class="cart-item-icon">${item.icon}</span>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-sub">${item.type === 'coaching' ? 'Coaching' : 'V-Bucks'}</div>
+      </div>
+      <div class="cart-item-price">${item.price}</div>
+      <button class="cart-item-remove" onclick="removeFromCart(${item.id})">×</button>
+    </div>
+  `).join('');
+
+  const total = cart.reduce((sum, i) => sum + parseFloat(i.price.replace('$','')), 0);
+  const rows = document.getElementById('cartSummaryRows');
+  rows.innerHTML = cart.map(i => `<div class="cart-summary-row"><span>${i.name}</span><span>${i.price}</span></div>`).join('');
+  document.getElementById('cartTotal').textContent = '$' + total.toFixed(2);
+}
+
+function cartCheckout() {
+  requireSignIn(() => {
+    const total = cart.reduce((sum, i) => sum + parseFloat(i.price.replace('$','')), 0);
+    document.getElementById('cartCheckoutTotal').textContent = '$' + total.toFixed(2);
+    document.getElementById('cartCheckoutSummary').textContent =
+      cart.length + ' item' + (cart.length > 1 ? 's' : '') + ' · $' + total.toFixed(2) + ' total';
+    document.getElementById('cartCheckoutBody').style.display = '';
+    document.getElementById('cartCheckoutSuccess').style.display = 'none';
+    openModal('cartCheckoutModal');
+  });
+}
+
+function submitCartCheckout() {
+  const username = document.getElementById('cart-username').value.trim();
+  const discord = document.getElementById('cart-discord').value.trim();
+  const email = document.getElementById('cart-email').value.trim();
+  if (!username || !discord || !email) { toast('Please fill in all fields.', '⚠️'); return; }
+  const total = cart.reduce((sum, i) => sum + parseFloat(i.price.replace('$','')), 0);
+  if (!window.fb) { toast('Connecting to Firebase…', '🔥'); return; }
+  window.fb.addOrder({ type: 'cart', items: cart, username, discord, email, paymentStatus: 'pending' })
+    .then(docRef => {
+      mountMoyasarPayment('mysr-cart', 'cart-pay-btn', total, cart.length + ' item(s) — Leebs order', docRef.id);
+    })
+    .catch(err => toast('Could not start checkout: ' + err.message, '⚠️'));
+}
+
+function clearCartAndClose() {
+  cart = [];
+  renderCart();
+  closeModal('cartCheckoutModal');
+  showPage('home');
+}
+
+// ── Theme ──────────────────────────────────────────
+function setTheme(mode) {
+  document.body.classList.toggle('light-theme', mode === 'light');
+  localStorage.setItem('leebs-theme', mode);
+  document.getElementById('themeDark').classList.toggle('active', mode === 'dark');
+  document.getElementById('themeLight').classList.toggle('active', mode === 'light');
+}
+(function() {
+  const saved = localStorage.getItem('leebs-theme');
+  if (saved) setTheme(saved);
+})();
+
+// ── Language ───────────────────────────────────────
+function setLang(btn, code) {
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  localStorage.setItem('leebs-lang', code);
+  applyTranslations(code);
+  toast('Language set to ' + btn.textContent.trim(), '🌍');
+}
+
+// ── Reviews ────────────────────────────────────────
+const fallbackReviews = [
+  { stars: 5, text: "honestly wasn't expecting much for $10 but leebs actually broke down everything wrong with my build fights. fixed my cone edits in like one session. already climbing", name: 'tkofficialyt', sub: 'Single session · Silver → Gold' },
+  { stars: 4, text: "good session, leebs knows his stuff for real. only giving 4 stars bc we had to reschedule once but he messaged me first which was cool. will book again", name: 'mvp_mxrk', sub: 'Single session · Gold III' },
+  { stars: 5, text: "did the 5 pack with my duo and we both went up like 3 ranks. the drill he gave us for zone rotations was actually cracked. $25 for 5 sessions is basically free lol", name: 'rzn_fn', sub: '5-session pack · Plat → Diamond' },
+  { stars: 5, text: "bro i was hardstuck platinum 2 for like 2 months. after session 3 something clicked with my positioning and i haven't dropped below plat 3 since. leebs is patient too", name: 'jlucas_builds', sub: '5-session pack · Diamond now' },
+  { stars: 4, text: "duos session was solid. leebs watched our VOD and pointed out stuff we would never have noticed ourselves. comms are way cleaner now", name: 'axxle', sub: 'Duos coaching' },
+  { stars: 5, text: "10/10 no cap. hit unreal for the first time ever. i know it's not ALL because of leebs but the sessions genuinely changed how i think about the game. already recommended to 3 friends", name: 'nxightmare_', sub: '5-session pack · Unreal ✓' }
+];
+
+function renderReviews(list) {
+  const grid = document.getElementById('reviewsGrid');
+  if (!grid) return;
+  grid.innerHTML = list.map(r => {
+    const stars = '★★★★★'.slice(0, r.stars) + '☆☆☆☆☆'.slice(0, 5 - r.stars);
+    const initials = (r.name || '??').slice(0, 2).toUpperCase();
+    return `
+      <div class="review-card">
+        <div class="stars">${stars}</div>
+        <div class="review-text">"${r.text}"</div>
+        <div class="reviewer"><div class="reviewer-avatar">${initials}</div><div><div class="reviewer-name">${r.name}</div><div class="reviewer-sub">${r.sub || ''}</div></div></div>
+      </div>`;
+  }).join('');
+}
+
+async function loadReviews() {
+  renderReviews(fallbackReviews);
+  if (window.fb) {
+    try {
+      const live = await window.fb.getReviews();
+      if (live.length) renderReviews([...live, ...fallbackReviews]);
+    } catch (e) { console.error(e); }
+  } else {
+    window.addEventListener('firebase-ready', async () => {
+      try {
+        const live = await window.fb.getReviews();
+        if (live.length) renderReviews([...live, ...fallbackReviews]);
+      } catch (e) { console.error(e); }
+    }, { once: true });
+  }
+}
+
+function submitReview() {
+  const stars = parseInt(document.getElementById('rev-stars').value, 10);
+  const sub = document.getElementById('rev-sub').value.trim();
+  const text = document.getElementById('rev-text').value.trim();
+  if (!text) { toast('Please write a review first.', '⚠️'); return; }
+  const name = currentUser ? currentUser.name : 'Anonymous';
+  const review = { stars, sub, text, name };
+  if (window.fb) {
+    window.fb.addReview(review).then(() => {
+      toast('Thanks for the review! ⭐', '✓');
+      loadReviews();
+    }).catch(err => toast('Could not submit review: ' + err.message, '⚠️'));
+  } else {
+    toast('Connecting to Firebase…', '🔥');
+  }
+  document.getElementById('rev-sub').value = '';
+  document.getElementById('rev-text').value = '';
+}
+
+// ── Language (i18n) ─────────────────────────────────
+const translations = {
+  en: { heroTitle1:'Level up.', heroTitle2:'Get Unreal.', heroSub:'1-on-1 coaching from an Unreal-ranked grinder. VOD reviews, live sessions, real results.', bookBtn:'Book a session', vbBtn:'Get V-Bucks', navVbucks:'V-Bucks', signIn:'Sign in', coachingLabel:'Coaching', coachingTitle:'Sessions built for your game', coachingSub:"Whether you're stuck in Bronze or pushing for Unreal, every session is tailored to where you are.", vbLabel:'V-Bucks', vbTitle:'Top up your V-Bucks', vbSub:'Get Fortnite V-Bucks delivered to your account. Fast, safe, and always at the best price.', reviewsLabel:'Reviews', reviewsTitle:'What students say', reviewsSub:'Real feedback from real players.', ctaTitle:'Ready to go Unreal?', ctaSub:'Book your first session today. No commitment, just results.', settingsTitle:'Settings', navHome:'Home', navCoaching:'Coaching', navReviews:'Reviews', navCart:'Cart', navSettings:'Settings' },
+  es: { heroTitle1:'Sube de nivel.', heroTitle2:'Hazte Unreal.', heroSub:'Coaching 1 a 1 con un jugador rango Unreal. Revisión de VODs, sesiones en vivo, resultados reales.', bookBtn:'Reservar sesión', vbBtn:'Obtener V-Bucks', navVbucks:'V-Bucks', signIn:'Iniciar sesión', coachingLabel:'Coaching', coachingTitle:'Sesiones hechas para tu juego', coachingSub:'Ya sea que estés en Bronce o buscando Unreal, cada sesión se adapta a tu nivel.', vbLabel:'V-Bucks', vbTitle:'Recarga tus V-Bucks', vbSub:'Recibe V-Bucks de Fortnite en tu cuenta. Rápido, seguro y al mejor precio.', reviewsLabel:'Reseñas', reviewsTitle:'Lo que dicen los estudiantes', reviewsSub:'Comentarios reales de jugadores reales.', ctaTitle:'¿Listo para llegar a Unreal?', ctaSub:'Reserva tu primera sesión hoy. Sin compromiso, solo resultados.', settingsTitle:'Configuración', navHome:'Inicio', navCoaching:'Coaching', navReviews:'Reseñas', navCart:'Carrito', navSettings:'Ajustes' },
+  fr: { heroTitle1:'Progresse.', heroTitle2:'Deviens Unreal.', heroSub:'Coaching individuel avec un joueur classé Unreal. Analyses de VOD, sessions en direct, résultats réels.', bookBtn:'Réserver une session', vbBtn:'Obtenir des V-Bucks', navVbucks:'V-Bucks', signIn:'Connexion', coachingLabel:'Coaching', coachingTitle:'Des sessions adaptées à ton niveau', coachingSub:'Que tu sois bloqué en Bronze ou que tu vises Unreal, chaque session est adaptée.', vbLabel:'V-Bucks', vbTitle:'Recharge tes V-Bucks', vbSub:'Reçois des V-Bucks Fortnite sur ton compte. Rapide, sûr, au meilleur prix.', reviewsLabel:'Avis', reviewsTitle:'Ce que disent les joueurs', reviewsSub:"Des avis réels de joueurs réels.", ctaTitle:'Prêt à devenir Unreal ?', ctaSub:"Réserve ta première session aujourd'hui. Sans engagement, juste des résultats.", settingsTitle:'Paramètres', navHome:'Accueil', navCoaching:'Coaching', navReviews:'Avis', navCart:'Panier', navSettings:'Réglages' },
+  de: { heroTitle1:'Level up.', heroTitle2:'Werde Unreal.', heroSub:'1-zu-1-Coaching von einem Unreal-Rang-Spieler. VOD-Reviews, Live-Sessions, echte Ergebnisse.', bookBtn:'Session buchen', vbBtn:'V-Bucks holen', navVbucks:'V-Bucks', signIn:'Anmelden', coachingLabel:'Coaching', coachingTitle:'Sessions für dein Spiel', coachingSub:'Egal ob Bronze oder Unreal-Push — jede Session ist auf dich abgestimmt.', vbLabel:'V-Bucks', vbTitle:'V-Bucks aufladen', vbSub:'Erhalte Fortnite V-Bucks direkt auf deinem Konto. Schnell, sicher, bester Preis.', reviewsLabel:'Bewertungen', reviewsTitle:'Das sagen Schüler', reviewsSub:'Echtes Feedback von echten Spielern.', ctaTitle:'Bereit für Unreal?', ctaSub:'Buch deine erste Session noch heute. Keine Verpflichtung, nur Ergebnisse.', settingsTitle:'Einstellungen', navHome:'Start', navCoaching:'Coaching', navReviews:'Bewertungen', navCart:'Warenkorb', navSettings:'Einstellungen' },
+  pt: { heroTitle1:'Suba de nível.', heroTitle2:'Fique Unreal.', heroSub:'Coaching individual com um jogador rank Unreal. Revisão de VODs, sessões ao vivo, resultados reais.', bookBtn:'Agendar sessão', vbBtn:'Obter V-Bucks', navVbucks:'V-Bucks', signIn:'Entrar', coachingLabel:'Coaching', coachingTitle:'Sessões feitas para o seu jogo', coachingSub:'Seja no Bronze ou buscando o Unreal, cada sessão é feita para você.', vbLabel:'V-Bucks', vbTitle:'Recarregue seus V-Bucks', vbSub:'Receba V-Bucks do Fortnite na sua conta. Rápido, seguro e no melhor preço.', reviewsLabel:'Avaliações', reviewsTitle:'O que os alunos dizem', reviewsSub:'Feedback real de jogadores reais.', ctaTitle:'Pronto para ficar Unreal?', ctaSub:'Agende sua primeira sessão hoje. Sem compromisso, só resultados.', settingsTitle:'Configurações', navHome:'Início', navCoaching:'Coaching', navReviews:'Avaliações', navCart:'Carrinho', navSettings:'Config' },
+  ar: { heroTitle1:'ارتقِ بمستواك.', heroTitle2:'احصل على Unreal.', heroSub:'تدريب فردي من لاعب برتبة Unreal. مراجعة الفيديوهات وجلسات مباشرة ونتائج حقيقية.', bookBtn:'احجز جلسة', vbBtn:'احصل على V-Bucks', navVbucks:'V-Bucks', signIn:'تسجيل الدخول', coachingLabel:'التدريب', coachingTitle:'جلسات مصممة لمستواك', coachingSub:'سواء كنت عالقاً في برونزي أو تسعى لـ Unreal، كل جلسة مصممة لمستواك.', vbLabel:'V-Bucks', vbTitle:'اشحن V-Bucks', vbSub:'احصل على V-Bucks في حسابك. سريع وآمن وبأفضل سعر.', reviewsLabel:'التقييمات', reviewsTitle:'ماذا يقول الطلاب', reviewsSub:'تقييمات حقيقية من لاعبين حقيقيين.', ctaTitle:'مستعد لتصل إلى Unreal؟', ctaSub:'احجز جلستك الأولى اليوم. بدون التزام، فقط نتائج.', settingsTitle:'الإعدادات', navHome:'الرئيسية', navCoaching:'التدريب', navReviews:'التقييمات', navCart:'السلة', navSettings:'الإعدادات' },
+  tr: { heroTitle1:'Seviye atla.', heroTitle2:'Unreal ol.', heroSub:'Unreal rütbeli bir oyuncudan birebir koçluk. VOD incelemeleri, canlı seanslar, gerçek sonuçlar.', bookBtn:'Seans ayırt', vbBtn:'V-Bucks al', navVbucks:'V-Bucks', signIn:'Giriş yap', coachingLabel:'Koçluk', coachingTitle:'Seviyene özel seanslar', coachingSub:'Bronz da olsan Unreal e gidiyor da olsan her seans sana özel.', vbLabel:'V-Bucks', vbTitle:'V-Bucks yükle', vbSub:'Fortnite V-Bucks hesabına gelsin. Hızlı, güvenli, en iyi fiyat.', reviewsLabel:'Yorumlar', reviewsTitle:'Öğrenciler ne diyor', reviewsSub:'Gerçek oyunculardan gerçek yorumlar.', ctaTitle:'Unreal olmaya hazır mısın?', ctaSub:'İlk seansını bugün ayırt. Taahhüt yok, sadece sonuç.', settingsTitle:'Ayarlar', navHome:'Ana sayfa', navCoaching:'Koçluk', navReviews:'Yorumlar', navCart:'Sepet', navSettings:'Ayarlar' },
+  ja: { heroTitle1:'レベルアップ。', heroTitle2:'Unrealになろう。', heroSub:'Unrealランクのプレイヤーによる1対1コーチング。VODレビュー、ライブセッション、確かな結果。', bookBtn:'セッションを予約', vbBtn:'V-Bucksを購入', navVbucks:'V-Bucks', signIn:'サインイン', coachingLabel:'コーチング', coachingTitle:'あなたに合ったセッション', coachingSub:'ブロンズでもUnrealを目指していても、レベルに合わせて調整します。', vbLabel:'V-Bucks', vbTitle:'V-Bucksをチャージ', vbSub:'Fortnite V-Bucksをアカウントに。速くて安全、最高の価格。', reviewsLabel:'レビュー', reviewsTitle:'生徒の声', reviewsSub:'実際のプレイヤーからの本当の声。', ctaTitle:'Unrealになる準備は？', ctaSub:'今日最初のセッションを予約しよう。契約なし、結果だけ。', settingsTitle:'設定', navHome:'ホーム', navCoaching:'コーチング', navReviews:'レビュー', navCart:'カート', navSettings:'設定' },
+  ko: { heroTitle1:'레벨업.', heroTitle2:'언리얼이 되자.', heroSub:'언리얼 랭크 코치의 1:1 코칭. VOD 리뷰, 라이브 세션, 실질적인 결과.', bookBtn:'세션 예약', vbBtn:'V-Bucks 받기', navVbucks:'V-Bucks', signIn:'로그인', coachingLabel:'코칭', coachingTitle:'당신의 게임에 맞춘 세션', coachingSub:'브론즈에 갇혀있든 언리얼을 노리든, 모든 세션은 당신에게 맞춰집니다.', vbLabel:'V-Bucks', vbTitle:'V-Bucks 충전', vbSub:'포트나이트 V-Bucks를 계정으로. 빠르고 안전하며 최고의 가격.', reviewsLabel:'리뷰', reviewsTitle:'학생들의 후기', reviewsSub:'실제 플레이어들의 진짜 피드백.', ctaTitle:'언리얼이 될 준비 됐나요?', ctaSub:'오늘 첫 세션을 예약하세요. 약정 없이, 결과만.', settingsTitle:'설정', navHome:'홈', navCoaching:'코칭', navReviews:'리뷰', navCart:'장바구니', navSettings:'설정' },
+  zh: { heroTitle1:'升级吧。', heroTitle2:'冲上Unreal。', heroSub:'来自Unreal段位选手的一对一指导。VOD复盘、直播课程、真实效果。', bookBtn:'预约课程', vbBtn:'购买V-Bucks', navVbucks:'V-Bucks', signIn:'登录', coachingLabel:'指导', coachingTitle:'为你量身定制的课程', coachingSub:'无论你是青铜还是冲击Unreal，每节课都为你量身定制。', vbLabel:'V-Bucks', vbTitle:'充值V-Bucks', vbSub:'将Fortnite V-Bucks充值到你的账户。快速、安全、最优价格。', reviewsLabel:'评价', reviewsTitle:'学员怎么说', reviewsSub:'来自真实玩家的真实反馈。', ctaTitle:'准备好冲Unreal了吗？', ctaSub:'今天就预约你的第一节课。无需承诺，只看效果。', settingsTitle:'设置', navHome:'首页', navCoaching:'指导', navReviews:'评价', navCart:'购物车', navSettings:'设置' },
+  ru: { heroTitle1:'Прокачайся.', heroTitle2:'Стань Unreal.', heroSub:'Индивидуальный коучинг от игрока ранга Unreal. Разбор VOD, живые сессии, реальный результат.', bookBtn:'Записаться на сессию', vbBtn:'Купить V-Bucks', navVbucks:'V-Bucks', signIn:'Войти', coachingLabel:'Коучинг', coachingTitle:'Сессии под твой уровень', coachingSub:'В Бронзе или метишь в Unreal — каждая сессия адаптирована под тебя.', vbLabel:'V-Bucks', vbTitle:'Пополни V-Bucks', vbSub:'Получи V-Bucks Fortnite на аккаунт. Быстро, безопасно, по лучшей цене.', reviewsLabel:'Отзывы', reviewsTitle:'Что говорят ученики', reviewsSub:'Настоящие отзывы настоящих игроков.', ctaTitle:'Готов стать Unreal?', ctaSub:'Забронируй первую сессию сегодня. Без обязательств, только результат.', settingsTitle:'Настройки', navHome:'Главная', navCoaching:'Коучинг', navReviews:'Отзывы', navCart:'Корзина', navSettings:'Настройки' },
+  nl: { heroTitle1:'Level up.', heroTitle2:'Word Unreal.', heroSub:'1-op-1 coaching van een Unreal-ranked speler. VOD-reviews, live sessies, echte resultaten.', bookBtn:'Boek een sessie', vbBtn:'Koop V-Bucks', navVbucks:'V-Bucks', signIn:'Inloggen', coachingLabel:'Coaching', coachingTitle:'Sessies afgestemd op jouw level', coachingSub:'Zit je vast in Bronze of ga je voor Unreal, elke sessie is op jou afgestemd.', vbLabel:'V-Bucks', vbTitle:'Vul je V-Bucks aan', vbSub:'Ontvang Fortnite V-Bucks op je account. Snel, veilig en altijd de beste prijs.', reviewsLabel:'Reviews', reviewsTitle:'Wat leerlingen zeggen', reviewsSub:'Echte feedback van echte spelers.', ctaTitle:'Klaar om Unreal te worden?', ctaSub:'Boek vandaag je eerste sessie. Geen verplichtingen, alleen resultaten.', settingsTitle:'Instellingen', navHome:'Home', navCoaching:'Coaching', navReviews:'Reviews', navCart:'Winkelwagen', navSettings:'Instellingen' }
+};
+
+function applyTranslations(code) {
+  const t = translations[code] || translations.en;
+  const setText = (id, val) => { const el = document.getElementById(id); if (el && val) el.textContent = val; };
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (t[key]) el.textContent = t[key];
+  });
+}
+
+// ── Settings prefs ─────────────────────────────────
+function savePref(key, val) {
+  localStorage.setItem('leebs-' + key, val);
+}
+
+// Init
+renderCart();
+loadReviews();
+(function() {
+  const savedLang = localStorage.getItem('leebs-lang');
+  if (savedLang) {
+    applyTranslations(savedLang);
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    const btn = document.querySelector(`.lang-btn[data-lang="${savedLang}"]`);
+    if (btn) btn.classList.add('active');
+  }
+})();
+</script>
+</body>
+</html>
